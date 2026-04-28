@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUMMARAI - Log In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body class="auth-page simplified">
+    <div class="auth-container">
+        <div class="auth-card simplified">
+            <a href="index.html" class="auth-logo-top">
+                <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png"
+                    alt="Google" style="display:none;"> <!-- Placeholder for a real logo if needed -->
+            </a>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form-simplified">
+                <h1 id="auth-title">Log in</h1>
+
+                <div class="input-container">
+                    <input type="text" id="login-email" placeholder="Email">
+                </div>
+
+                <div class="input-container password-container">
+                    <input type="password" id="login-password" placeholder="Password">
+                    <a href="forgot-password.html" class="forgot-link">FORGOT?</a>
+                </div>
+
+                <button type="button" class="continue-btn" onclick="window.handleLogin()">CONTINUE</button>
+
+                <div class="separator">
+                    <span>OR</span>
+                </div>
+
+                <button type="button" class="google-btn" onclick="window.handleGoogleLogin()">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_Logo.svg" alt="Google logo">
+                    CONTINUE WITH GOOGLE
+                </button>
+
+                <p class="terms-text">By continuing, you agree to our <a href="#">Terms</a> and <a href="#">Privacy
+                        Policy</a>.</p>
+
+                <button type="button" id="toggle-auth-btn" class="toggle-auth-link">NEED AN ACCOUNT? SIGN UP</button>
+                
+
+            </form>
+
+            <!-- Registration Form (hidden by default, handled by JS) -->
+            <form id="register-form" class="auth-form-simplified hidden">
+                <h1 id="auth-title-reg">Sign up</h1>
+
+                <div class="input-container">
+                    <input type="text" id="reg-name" placeholder="Full Name">
+                </div>
+
+                <div class="input-container">
+                    <input type="text" id="reg-email" placeholder="Email">
+                </div>
+
+                <div class="input-container">
+                    <input type="password" id="reg-password" placeholder="Password">
+                </div>
+
+                <button type="button" class="continue-btn" onclick="window.handleSignup()">CONTINUE</button>
+
+                <div class="separator">
+                    <span>OR</span>
+                </div>
+
+                <button type="button" class="google-btn" onclick="window.handleGoogleLogin()">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_Logo.svg" alt="Google logo">
+                    CONTINUE WITH GOOGLE
+                </button>
+
+                <p class="terms-text">By continuing, you agree to our <a href="#">Terms</a> and <a href="#">Privacy
+                        Policy</a>.</p>
+
+                <button type="button" id="toggle-auth-btn-reg" class="toggle-auth-link">ALREADY HAVE AN ACCOUNT? LOG
+                    IN</button>
+
+
+            </form>
+        </div>
+    </div>
+
+    </div>
+    <script>
+        // Inline toggle fallback for maximum reliability
+        document.addEventListener('click', function(e) {
+            const signupBtn = e.target.closest('#toggle-auth-btn');
+            const loginBtn = e.target.closest('#toggle-auth-btn-reg');
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+
+            if (signupBtn && loginForm && registerForm) {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+            }
+            if (loginBtn && loginForm && registerForm) {
+                registerForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+            }
+        });
+
+        console.log("INLINE AUTH LOADED");
+    </script>
+    <script src="summarai.js?v=20260425_google"></script>
+</body>
+
+</html>

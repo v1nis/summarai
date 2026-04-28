@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUMMARAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20260405_v5">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="#" class="login-btn" onclick="window.navigateToLogin(); return false;">Log in</a>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-bg-text">SUMMARAI</div>
+        <video autoplay loop muted playsinline class="hero-mascot" style="outline: none; border: none; background: transparent;">
+            <source src="assets/images/gallery/0321 (2)(1).mov" type="video/quicktime">
+        </video>
+    </header>
+
+    <main style="position: relative;">
+        <!-- Dynamic SVG Path for Landing Page Sections -->
+        <svg id="landing-path-svg" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; overflow:visible;"></svg>
+
+        <!-- Feature 1 -->
+        <section class="feature-section">
+            <div class="feature-container">
+                <div id="feat-img-1" class="feature-image" style="overflow: hidden; display: flex; justify-content: center; align-items: center; border-radius: 20px; width: 100%; height: 350px; position: relative; z-index: 2;">
+                    <video autoplay loop muted playsinline class="feature-mascot" style="width: 100%; height: 100%; object-fit: cover; object-position: center; outline: none; border: none; background: transparent; mix-blend-mode: multiply;">
+                        <source src="assets/summarai/Video_připraveno_na_šířku.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="feature-content">
+                    <h2>Find a video. Learn it. Done.</h2>
+                    <p>Summarai makes it effortless to acquire new skills. Fully automated, deeply analytical, and built
+                        for speed — we abstract the noise so you can learn faster, retain more, and deliver real-world
+                        impact.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature 2 -->
+        <section class="feature-section">
+            <div class="feature-container">
+                <div class="feature-content">
+                    <h2>Master Every Video in Minutes, Not Hours.</h2>
+                    <p>Summarai reclaims your time. Direct, analytical, and optimized for impact — we deliver instant
+                        summaries and map out the most critical moments so you can skip the noise and master any video
+                        in minutes.</p>
+                </div>
+                <div id="feat-img-2" class="feature-image" style="overflow: hidden; display: flex; justify-content: center; align-items: center; border-radius: 20px; width: 100%; height: 350px; position: relative; z-index: 2;">
+                    <video autoplay loop muted playsinline class="feature-mascot" style="width: 100%; height: 100%; object-fit: cover; object-position: center; outline: none; border: none; background: transparent; mix-blend-mode: multiply;">
+                        <source src="assets/summarai/I_will_naaniumuj_202604051458.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature 3 -->
+        <section class="feature-section">
+            <div class="feature-container">
+                <div id="feat-img-3" class="feature-image" style="overflow: hidden; display: flex; justify-content: center; align-items: center; border-radius: 20px; width: 100%; height: 350px; position: relative; z-index: 2;">
+                    <video autoplay loop muted playsinline class="feature-mascot" style="width: 100%; height: 100%; object-fit: cover; object-position: center; outline: none; border: none; background: transparent; mix-blend-mode: multiply;">
+                        <source src="assets/summarai/please_animate_the_202604051511.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="feature-content">
+                    <h2>Your Personal Blueprint to Mastery.</h2>
+                    <p>Summarai maps your path to mastery. Data-driven, personalized, and built for speed — we architect
+                        your learning journey by highlighting the exact steps you need, ensuring you gain new skills
+                        faster and with zero wasted effort.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="pricing-section">
+            <div class="pricing-header">
+                <h2>Start for free. Upgrade when you're ready</h2>
+                <div class="pricing-toggle">
+                    <button class="toggle-btn active" id="monthly-btn">monthly</button>
+                    <button class="toggle-btn" id="yearly-btn">yearly</button>
+                </div>
+            </div>
+
+            <div class="pricing-container" style="display:flex; justify-content:center; gap:3rem; flex-wrap:nowrap; padding:4rem 0;">
+                
+                <div class="pricing-tier" style="display:flex; flex-direction:column; align-items:center; gap:25px;">
+                    <div style="position:relative; display:inline-block;">
+                        <img src="assets/images/upscalemedia-transformed-12-Photoroom.png" alt="Free Plan" style="width:320px; height:420px; margin-left:-15px; margin-right:-15px; display:block; filter: drop-shadow(0 15px 30px rgba(0,0,0,0.06)); border-radius: 35px;">
+                        <div style="position:absolute; top:45%; left:50%; transform:translate(-50%, -50%); width:75%; text-align:center; padding: 0 10px;">
+                            <div class="pricing-badge" style="color:#ff9800; font-weight:900; font-size:1.2rem; margin-bottom:5px; letter-spacing:1px;">FREE</div>
+                            <div class="pricing-price" id="free-price" data-monthly="$0" data-yearly="$0" style="font-size:2.8rem; font-weight:900; color:#333; margin:0; line-height:1;">$0<span style="font-size:0.9rem; color:#666;">/mo</span></div>
+                            <ul style="list-style:none; padding:0; margin:15px auto 0 auto; text-align:left; font-size:0.85rem; line-height:1.5; color:#555; width: fit-content;">
+                                <li style="margin-bottom:5px;"><b style="color:#ff9800; margin-right:8px;">✓</b> Unlimited core summaries</li>
+                                <li style="margin-bottom:5px;"><b style="color:#ff9800; margin-right:8px;">✓</b> Basic roadmap generation</li>
+                                <li style="margin-bottom:5px;"><b style="color:#ff9800; margin-right:8px;">✓</b> Standard learning speed</li>
+                                <li style="margin-bottom:5px;"><b style="color:#ff9800; margin-right:8px;">✓</b> Community support access</li>
+                                <li><b style="color:#ff9800; margin-right:8px;">✓</b> Multi-device sync (limited)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div style="position:relative; display:inline-block; cursor:pointer; transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" onclick="window.navigateToLogin()">
+                        <img src="assets/images/upscalemedia-transformed-11-removebg-preview.png" alt="Get Started" style="width:420px; height:180px; display:block; filter: drop-shadow(0 8px 20px rgba(0,0,0,0.08)); border-radius: 25px;">
+                        <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); width:100%; text-align:center;">
+                            <span style="color:#000; font-weight:800; font-size:1.1rem; text-transform:uppercase; letter-spacing:1px;">GET STARTED</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pricing-tier" style="display:flex; flex-direction:column; align-items:center; gap:25px;">
+                    <div style="position:relative; display:inline-block;">
+                        <div class="popular-badge" style="position:absolute; top:-15px; left:50%; transform:translateX(-50%); background:#ff9800; color:white; padding:8px 20px; border-radius:25px; font-weight:800; font-size:1rem; letter-spacing:1px; box-shadow:0 8px 15px rgba(255,152,0,0.4); z-index:2;">MOST POPULAR</div>
+                        <img src="assets/images/upscalemedia-transformed-12-Photoroom.png" alt="Pro Plan" style="width:360px; height:460px; margin-left:-25px; margin-right:-25px; display:block; filter: drop-shadow(0 20px 40px rgba(255,152,0,0.2)); border-radius: 35px;">
+                        <div style="position:absolute; top:48%; left:50%; transform:translate(-50%, -50%); width:75%; text-align:center; padding: 0 10px;">
+                            <div class="pricing-badge" style="color:#ff9800; font-weight:900; font-size:1.4rem; margin-bottom:5px; letter-spacing:1px;">PRO</div>
+                            <div class="pricing-price" id="pro-price" data-monthly="$49" data-yearly="$39" style="font-size:3.5rem; font-weight:900; color:#333; margin:0; line-height:1;">$49<span style="font-size:1.1rem; color:#666;">/mo</span></div>
+                            <ul style="list-style:none; padding:0; margin:20px auto 0 auto; text-align:left; font-size:0.95rem; line-height:1.6; color:#555; width: fit-content; font-weight:500;">
+                                <li style="margin-bottom:8px;"><b style="color:#ff9800; margin-right:8px;">✓</b> Advanced AI Video Analytics</li>
+                                <li style="margin-bottom:8px;"><b style="color:#ff9800; margin-right:8px;">✓</b> Interactive customized Roadmaps</li>
+                                <li style="margin-bottom:8px;"><b style="color:#ff9800; margin-right:8px;">✓</b> Priority Lightning-Fast Processing</li>
+                                <li style="margin-bottom:8px;"><b style="color:#ff9800; margin-right:8px;">✓</b> Export to PDF and Notion</li>
+                                <li><b style="color:#ff9800; margin-right:8px;">✓</b> Dedicated 1:1 AI Tutoring sessions</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div style="position:relative; display:inline-block; cursor:pointer; transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" onclick="window.navigateToLogin()">
+                        <img src="assets/images/upscalemedia-transformed-11-removebg-preview.png" alt="Try 30 Day Trial" style="width:420px; height:180px; display:block; filter: drop-shadow(0 12px 25px rgba(255,152,0,0.25)); border-radius: 25px;">
+                        <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); width:100%; text-align:center;">
+                            <span style="color:#000; font-weight:800; font-size:1.1rem; text-transform:uppercase; letter-spacing:1px;">TRY 30 DAY TRIAL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pricing-tier" style="display:flex; flex-direction:column; align-items:center; gap:25px;">
+                    <div style="position:relative; display:inline-block;">
+                        <img src="assets/images/upscalemedia-transformed-12-Photoroom.png" alt="Enterprise Plan" style="width:320px; height:420px; margin-left:-15px; margin-right:-15px; display:block; filter: drop-shadow(0 15px 30px rgba(0,0,0,0.06)); border-radius: 35px;">
+                        <div style="position:absolute; top:45%; left:50%; transform:translate(-50%, -50%); width:75%; text-align:center; padding: 0 10px;">
+                            <div class="pricing-badge" style="color:#ffb74b; font-weight:900; font-size:1.2rem; margin-bottom:5px; letter-spacing:1px;">ENTERPRISE</div>
+                            <div class="pricing-price" id="enterprise-price" data-monthly="$99" data-yearly="$79" style="font-size:2.8rem; font-weight:900; color:#333; margin:0; line-height:1;">$99<span style="font-size:0.9rem; color:#666;">/mo</span></div>
+                            <ul style="list-style:none; padding:0; margin:15px auto 0 auto; text-align:left; font-size:0.85rem; line-height:1.5; color:#555; width: fit-content;">
+                                <li style="margin-bottom:5px;"><b style="color:#ffb74b; margin-right:8px;">✓</b> Total custom team workflows</li>
+                                <li style="margin-bottom:5px;"><b style="color:#ffb74b; margin-right:8px;">✓</b> Dedicated administrative controls</li>
+                                <li style="margin-bottom:5px;"><b style="color:#ffb74b; margin-right:8px;">✓</b> 24/7 dedicated support team</li>
+                                <li style="margin-bottom:5px;"><b style="color:#ffb74b; margin-right:8px;">✓</b> Custom API integrations</li>
+                                <li><b style="color:#ffb74b; margin-right:8px;">✓</b> On-premise deployment options</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div style="position:relative; display:inline-block; cursor:pointer; transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" onclick="window.navigateToLogin()">
+                        <img src="assets/images/upscalemedia-transformed-11-removebg-preview.png" alt="Try 30 Day Trial" style="width:420px; height:180px; display:block; filter: drop-shadow(0 8px 20px rgba(0,0,0,0.08)); border-radius: 25px;">
+                        <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); width:100%; text-align:center;">
+                            <span style="color:#000; font-weight:800; font-size:1.1rem; text-transform:uppercase; letter-spacing:1px;">TRY 30 DAY TRIAL</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials-section">
+            <h2>Loved by people worldwide</h2>
+            <div class="testimonials-container">
+                <div class="testimonial-wrapper">
+                    <div class="testimonial-card">
+                        <h4>Sofia S.</h4>
+                        <p>Honestly, I didn't expect it to make such a big difference. I watch a lot of tutorials and
+                            lectures, and it used to take forever to find the actual substance. Now, Summarai AI gives me a
+                            summary in seconds, and thanks to those analytics graphs, I just skip the fluff and head
+                            straight to the important parts. It's easily saved me 3-4 hours a week, which is a massive
+                            relief.</p>
+                    </div>
+                    <div class="fuzzy-bg fuzzy-reviews">
+                        <img src="assets/images/upscalemedia-transformed-12-Photoroom.png" alt="Fuzzy Background">
+                    </div>
+                </div>
+                <div class="testimonial-wrapper">
+                    <div class="testimonial-card">
+                        <h4>Lukas S.</h4>
+                        <p>I started using Summarai AI to map out my learning path, and it's a total game-changer. Instead
+                            of
+                            guessing where to start, it builds the whole roadmap for the skill I want to learn. Combined
+                            with the video analysis, it's the best tool I've tried in a long time. If you're trying to
+                            learn
+                            something new but feel like you're running out of time, this is a lifesaver.</p>
+                    </div>
+                    <div class="fuzzy-bg fuzzy-reviews">
+                        <img src="assets/images/upscalemedia-transformed-12-Photoroom.png" alt="Fuzzy Background">
+                    </div>
+                </div>
+                <div class="testimonial-wrapper">
+                    <div class="testimonial-card">
+                        <h4>Alex M.</h4>
+                        <p>Finally, a tool that doesn't waste my time. Summarai AI shows me exactly which minutes in a
+                            video
+                            are worth watching, and I can just skip the rest. I feel like I'm learning things so much
+                            faster
+                            now because I'm not getting lost in unnecessary filler. Those saved hours every week are
+                            making
+                            a huge difference in my schedule.</p>
+                    </div>
+                    <div class="fuzzy-bg fuzzy-reviews">
+                        <img src="assets/images/upscalemedia-transformed-12-Photoroom.png" alt="Fuzzy Background">
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-mascot">
+                <img src="assets/summarai/Gemini_Generated_Image_e9s1kpe9s1kpe9s1-removebg-preview.png" alt="Heart Mascot">
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">✦ SUMMARAI AI</div>
+            <p>Architect, automate, and scale your expertise. Your shortcut to mastering complex skills, built for speed
+                and precision.</p>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 SUMMARAI AI. All rights reserved. Everything is alright!</p>
+            <div class="footer-links">
+                <a href="platform.html#aichat">Kreo AI Chat</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookies</a>
+
+            </div>
+        </div>
+    </footer>
+    <script src="summarai.js?v=20260401_10"></script>
+    <script>
+        function drawLandingPath() {
+            const svg = document.getElementById('landing-path-svg');
+            const main = document.querySelector('main');
+            if (!svg || !main) return;
+
+            // Hide on mobile
+            if (window.innerWidth < 768) {
+                svg.innerHTML = '';
+                return;
+            }
+
+            // Size SVG to fit main content
+            svg.setAttribute('width', main.clientWidth);
+            svg.setAttribute('height', main.scrollHeight);
+
+            const ids = ['feat-img-1', 'feat-img-2', 'feat-img-3'];
+            const points = [];
+
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    const rect = el.getBoundingClientRect();
+                    const mainRect = main.getBoundingClientRect();
+                    points.push({
+                        x: (rect.left + rect.width / 2) - mainRect.left,
+                        y: (rect.top + rect.height / 2) - mainRect.top
+                    });
+                }
+            });
+
+            if (points.length < 2) return;
+
+            let d = `M ${points[0].x} ${points[0].y}`;
+            for (let i = 0; i < points.length - 1; i++) {
+                const p0 = points[i];
+                const p1 = points[i+1];
+                
+                // Control points for vertical winding
+                const cp1y = p0.y + (p1.y - p0.y) * 0.5;
+                const cp2y = p0.y + (p1.y - p0.y) * 0.5;
+                
+                d += ` C ${p0.x} ${cp1y}, ${p1.x} ${cp2y}, ${p1.x} ${p1.y}`;
+            }
+
+            let path = svg.querySelector('path');
+            if (!path) {
+                path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                path.setAttribute("fill", "none");
+                path.setAttribute("stroke", "#e0e0e0");
+                path.setAttribute("stroke-width", "12");
+                path.setAttribute("stroke-dasharray", "20, 15");
+                path.setAttribute("stroke-linecap", "round");
+                svg.appendChild(path);
+            }
+            path.setAttribute("d", d);
+        }
+
+        window.addEventListener('load', drawLandingPath);
+        window.addEventListener('resize', drawLandingPath);
+        // Also redraw after a short delay for video loading/layout shifts
+        setTimeout(drawLandingPath, 1000);
+    </script>
+    <script>
+        // Pricing Toggle Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const monthlyBtn = document.getElementById('monthly-btn');
+            const yearlyBtn = document.getElementById('yearly-btn');
+            const priceElements = {
+                free: document.getElementById('free-price'),
+                pro: document.getElementById('pro-price'),
+                enterprise: document.getElementById('enterprise-price')
+            };
+
+            const updatePrices = (plan) => {
+                Object.keys(priceElements).forEach(key => {
+                    const el = priceElements[key];
+                    if (el) {
+                        const newPrice = el.getAttribute(`data-${plan}`);
+                        el.innerHTML = `${newPrice}<span style="font-size:${key === 'pro' ? '1.1rem' : '0.9rem'}; color:#666;">/mo</span>`;
+                    }
+                });
+            };
+
+            monthlyBtn.addEventListener('click', () => {
+                monthlyBtn.classList.add('active');
+                yearlyBtn.classList.remove('active');
+                updatePrices('monthly');
+            });
+
+            yearlyBtn.addEventListener('click', () => {
+                yearlyBtn.classList.add('active');
+                monthlyBtn.classList.remove('active');
+                updatePrices('yearly');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUMMARAI - Onboarding</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body class="onboarding-page">
+    <div class="onboarding-container">
+        <!-- Progress Bar -->
+        <div class="onboarding-header">
+            <a href="index.html" class="close-onboarding">✕</a>
+            <div class="progress-bar-container">
+                <div class="progress-fill" id="progress-fill" style="width: 10%;"></div>
+            </div>
+
+        </div>
+
+        <div class="onboarding-content">
+            <div class="mascot-guidance">
+                <img src="assets/summarai/Gemini_Generated_Image_vjr4z4vjr4z4vjr4-removebg-preview.png" alt="Kreo Mascot"
+                    id="onboarding-mascot">
+                <div class="speech-bubble">
+                    <p id="mascot-text" data-t="onboarding_welcome">Hi! I'm Kreo. Let's find out how much time SUMMARAI can save you!</p>
+                </div>
+            </div>
+
+            <div id="question-container" class="question-container">
+                <h2 id="question-title">How many hours per day do you spend watching YouTube?</h2>
+                <div class="options-grid" id="options-grid">
+                    <!-- Dynamic -->
+                </div>
+            </div>
+
+            <div id="results-container" class="results-container hidden">
+                <h2 data-t="onboarding_report_title">Your Mastery Report</h2>
+                <div class="time-saved-cards">
+                    <div class="time-card">
+                        <span class="time-val" id="time-day">--</span>
+                        <span class="time-label" data-t="onboarding_hours_daily">Hours Saved Daily</span>
+                    </div>
+                    <div class="time-card highlighted">
+                        <span class="time-val" id="time-month">--</span>
+                        <span class="time-label" data-t="onboarding_hours_monthly">Hours Saved Monthly</span>
+                    </div>
+                    <div class="time-card">
+                        <span class="time-val" id="time-year">--</span>
+                        <span class="time-label" data-t="onboarding_hours_yearly">Hours Saved Yearly</span>
+                    </div>
+                </div>
+                <button id="finish-onboarding" class="finish-btn" data-t="onboarding_enter_dash">ENTER DASHBOARD</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="onboarding-footer">
+        <button id="next-question" class="next-btn" disabled data-t="onboarding_continue">CONTINUE</button>
+    </div>
+    <script src="summarai.js?v=20260427_EN_FORCE"></script>
+</body>
+
+</html>

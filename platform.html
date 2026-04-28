@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUMMARAI - Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body class="platform-page">
+    <div class="platform-container">
+
+        <!-- Sidebar Navigation -->
+        <nav class="platform-sidebar" id="platform-sidebar">
+            <div class="sidebar-top">
+                <button class="sidebar-toggle-btn" id="sidebar-toggle-btn" title="Toggle Sidebar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <line x1="3" y1="18" x2="21" y2="18" />
+                    </svg>
+                </button>
+                <a href="index.html" class="platform-logo sidebar-logo-text">SUMMARAI</a>
+            </div>
+
+            <ul class="sidebar-links">
+                <li class="active" data-section="dashboard" onclick="if(window.switchSection) window.switchSection('dashboard')">
+                    <img src="assets/images/gallery/emoji_home.png" class="mini-icon">
+                    <span class="nav-label" data-t="nav_home">HOME</span>
+                </li>
+                <li data-section="tasks" onclick="if(window.switchSection) window.switchSection('tasks')">
+                    <img src="assets/images/gallery/emoji_tasks.png" class="mini-icon">
+                    <span class="nav-label" data-t="nav_tasks">TASKS</span>
+                </li>
+                <li data-section="aichat" onclick="if(window.switchSection) window.switchSection('aichat')">
+                    <img src="assets/summarai/Gemini_Generated_Image_25rdar25rdar25rd-removebg-preview.png" class="mini-icon">
+                    <span class="nav-label" data-t="nav_tutor">SAMURAI</span>
+                </li>
+                <li data-section="rewards" onclick="if(window.switchSection) window.switchSection('rewards')">
+                    <img src="assets/images/gallery/icon_shop_v2.png" class="mini-icon" style="border-radius: 8px;">
+                    <span class="nav-label" data-t="nav_rewards">XPROAD</span>
+                </li>
+                <li data-section="shop" onclick="if(window.switchSection) window.switchSection('shop')">
+                    <img src="assets/images/gallery/icon_xproad.png" class="mini-icon" style="border-radius: 8px;">
+                    <span class="nav-label" data-t="nav_shop">SHOP</span>
+                </li>
+                <li data-section="summarize" onclick="if(window.switchSection) window.switchSection('summarize')">
+                    <img src="assets/images/gallery/emoji_study.png" class="mini-icon">
+                    <span class="nav-label" data-t="nav_video">ANALYZER</span>
+                </li>
+                <li data-section="notes" onclick="if(window.switchSection) window.switchSection('notes')">
+                    <img src="assets/images/notes_icon.png" class="mini-icon">
+                    <span class="nav-label" data-t="nav_notes">NOTES</span>
+                </li>
+                <li data-section="settings" onclick="if(window.switchSection) window.switchSection('settings')">
+                    <img src="assets/images/gallery/emoji_gears.png" class="mini-icon">
+                    <span class="nav-label" data-t="nav_settings">SETTINGS</span>
+                </li>
+            </ul>
+
+
+
+            <div class="sidebar-footer-stats">
+                <div class="s-stat"><img src="assets/images/gallery/emoji_fire_v2.png" class="mini-icon"
+                        style="width: 24px; height: 24px;"> <span id="stat-streak">0</span></div>
+                <div class="s-stat"><img src="assets/images/gallery/emoji_xp_v2.png" class="mini-icon"> <span
+                        id="stat-xp">0</span></div>
+                <div class="s-stat" title="Credits"><img src="assets/images/gallery/icon_credits.png" class="mini-icon" style="border-radius: 5px;"> <span
+                        id="stat-credits">0</span></div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="platform-main">
+            <!-- Dashboard Section -->
+            <section id="section-dashboard" class="platform-section">
+                <header class="section-header">
+                    <h1 data-t="dashboard">Dashboard <img src="assets/images/gallery/emoji_home_v2.png"
+                            class="mini-icon"></h1>
+                    <p data-t="dash_subtitle">Welcome back! Here's your learning progress.</p>
+                </header>
+
+                <div class="dashboard-top-welcome">
+                    <div>
+                        <h2 id="dash-welcome-text"><span data-t="dash_welcome_greet">Hello</span>, <span id="user-name-display-2">Scholar</span>! 👋</h2>
+                        <p data-t="dash_welcome_sub">Today is a great day to learn something new.</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-main-grid">
+                    <!-- XPROAD Progress Card (Replaced Legacy Roadmap) -->
+                    <div class="dash-card card-large xproad-dash-card">
+                        <div class="card-header-row">
+                            <h3 data-t="dash_active_roadmap">My XPROAD Path</h3>
+                            <span class="badge-active" data-t="dash_active">Active</span>
+                        </div>
+                        <p class="milestone-text" data-t="next_milestone_label">Aiming for next milestone: <span id="dash-next-milestone-xp">100 XP</span></p>
+
+                        <div class="dash-xproad-content">
+                            <div class="dash-xproad-stats">
+                                <div class="dx-stat">
+                                    <div class="stat-label" data-t="current_xp_label">Current XP</div>
+                                    <span class="dx-value" id="dash-curr-xp">0</span>
+                                </div>
+                                <div class="dx-reward-preview">
+                                    <div class="stat-label" data-t="next_reward_label">Next Reward</div>
+                                    <span class="dx-value" id="dash-next-reward-icon">💰</span>
+                                </div>
+                            </div>
+                            
+                            <div class="dash-xproad-progress-wrap">
+                                <div class="dx-progress-bg">
+                                    <div class="dx-progress-fill" id="dash-xproad-bar" style="width: 0%;"></div>
+                                </div>
+                                <div class="dx-progress-labels">
+                                    <span data-t="near_label">Nearby</span>: <span id="dash-prev-milestone">0</span> XP</span>
+                                    <span id="dash-xproad-rem">Zbývá 0 XP</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-actions" style="margin-top: 2rem;">
+                            <button class="view-btn-text underline-gray" 
+                                onclick="window.switchSection('rewards')"><span data-t="open_full_path">Otevřít celou cestu</span> <span
+                                    class="orange-arrow">→</span></button>
+                        </div>
+                    </div>
+
+                    <!-- Quests Card -->
+                    <div class="dash-card card-stats">
+                        <h3 data-t="daily_goals">Daily Goals</h3>
+                        <div class="stat-progress-item">
+                            <div class="sp-label">
+                                <span><img src="assets/images/gallery/emoji_xp_v2.png" class="mini-icon"> <span data-t="total_xp_label">XP Points</span></span>
+                                <span id="dash-quest-xp-text">0 / 30</span>
+                            </div>
+                            <div class="sp-bar-bg">
+                                <div class="sp-bar-fill" id="dash-quest-xp-bar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="stat-progress-item">
+                            <div class="sp-label">
+                                <span><img src="assets/images/gallery/emoji_video_v2.png" class="mini-icon">
+                                    <span data-t="analysis">Analysis</span></span>
+                                <span id="dash-quest-sum-text">0 / 2</span>
+                            </div>
+                            <div class="sp-bar-bg">
+                                <div class="sp-bar-fill" id="dash-quest-sum-bar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="stat-progress-item">
+                            <div class="sp-label">
+                                <span data-t="quest_tasks">Quests completed</span>
+                                <span id="dash-quest-tasks-text">0 / 3</span>
+                            </div>
+                            <div class="sp-bar-bg">
+                                <div class="sp-bar-fill" id="dash-quest-tasks-bar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <button class="view-btn-text" data-t="dash_all_tasks"
+                            onclick="window.switchSection('tasks')"><span data-t="dash_all_tasks">All tasks →</span></button>
+                    </div>
+
+                    <!-- History Preview -->
+                    <div class="dash-card card-history-preview">
+                        <h3 data-t="last_video">Last Video</h3>
+                        <div class="history-preview-box">
+                            <img id="dash-last-vid-thumb" src="https://img.youtube.com/vi/dQw4w9WgXcQ/0.jpg"
+                                class="hp-thumb">
+                            <div class="hp-content">
+                                <h4 id="dash-last-vid-title">Deep Learning Basics</h4>
+                                <p data-t="dash_last_video_desc">AI generated key points and a mind map.</p>
+                                <button class="view-btn-text" data-t="dash_view_analysis"
+                                    onclick="window.switchSection('summarize')"><span data-t="dash_view_analysis">View analysis</span></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks Section -->
+            <section id="section-tasks" class="platform-section hidden">
+                <div class="tasks-banner-clean" style="width: 100%; box-sizing: border-box;">
+                    <div class="banner-content">
+                        <h2 data-t="tasks_welcome">Welcome to tasks!</h2>
+                        <p data-t="tasks_desc">Complete daily quests and earn rewards for your progress.</p>
+                    </div>
+                    <img src="assets/summarai/Gemini_Generated_Image_25rdar25rdar25rd-removebg-preview.png" class="banner-mascot">
+                </div>
+
+                <div class="tasks-container-duo">
+                    <div class="tasks-column">
+                        <h3 class="column-title" data-t="tasks_daily_quests">Daily Quests</h3>
+                        <div class="quest-item-duo">
+                            <img src="assets/images/gallery/emoji_xp_v2.png" class="qi-icon">
+                            <div class="qi-details">
+                                <p class="qi-label" data-t="tasks_gain_xp">Earn 30 XP</p>
+                                <div class="q-progress-bg">
+                                    <div id="quest-xp-bar" class="q-progress-bar"></div>
+                                </div>
+                            </div>
+                            <span class="qi-status" id="quest-xp-text">0 / 30</span>
+                        </div>
+                        <div class="quest-item-duo">
+                            <img src="assets/images/gallery/emoji_video_v2.png" class="qi-icon">
+                            <div class="qi-details">
+                                <p class="qi-label" data-t="tasks_analyze_videos">Analyze 2 videos</p>
+                                <div class="q-progress-bg">
+                                    <div id="quest-sum-bar" class="q-progress-bar"></div>
+                                </div>
+                            </div>
+                            <span class="qi-status" id="quest-sum-text">0 / 2</span>
+                        </div>
+                        <div class="quest-item-duo">
+                            <img src="assets/images/gallery/emoji_tutor.png" class="qi-icon">
+                            <div class="qi-details">
+                                <p class="qi-label" data-t="quest_tutor">Ask Samurai AI</p>
+                                <div class="q-progress-bg">
+                                    <div id="quest-tutor-bar" class="q-progress-bar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            <span class="qi-status" id="quest-tutor-text">0 / 1</span>
+                        </div>
+                        <div class="quest-item-duo">
+                            <img src="assets/images/gallery/emoji_fire_v2.png" class="qi-icon" style="width: 22px; margin-top: -2px;">
+                            <div class="qi-details">
+                                <p class="qi-label" data-t="quest_streak">Keep your streak</p>
+                                <div class="q-progress-bg">
+                                    <div style="width: 100%;" class="q-progress-bar"></div>
+                                </div>
+                            </div>
+                            <span class="qi-status" data-t="today_completed">Today ✅</span>
+                        </div>
+                        <div class="quest-item-duo">
+                            <img src="assets/images/gallery/icon_tasks.png" class="qi-icon">
+                            <div class="qi-details">
+                                <p class="qi-label" data-t="quest_custom_tasks">Complete 3 custom tasks</p>
+                                <div class="q-progress-bg">
+                                    <div id="quest-tasks-bar" class="q-progress-bar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            <span class="qi-status" id="quest-tasks-text">0 / 3</span>
+                        </div>
+                        <div class="quest-item-duo" style="border-left: 4px solid #ffba20;">
+                            <img src="assets/images/gallery/emoji_xp_v2.png" class="qi-icon" style="transform: scale(1.2);">
+                            <div class="qi-details">
+                                <p class="qi-label" style="color: #333; font-weight: 800;"><span data-t="quest_expert_xp">Získej 200 XP</span></p>
+                                <div class="q-progress-bg">
+                                    <div id="quest-hard-xp-bar" class="q-progress-bar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            <span class="qi-status" id="quest-hard-xp-text">0 / 200</span>
+                        </div>
+                        <div class="quest-item-duo" style="border-left: 4px solid #a832a8;">
+                            <img src="assets/images/gallery/emoji_study.png" class="qi-icon" style="transform: scale(1.2);">
+                            <div class="qi-details">
+                                <p class="qi-label" style="color: #a832a8; font-weight: 800;"><span data-t="quest_expert_vid">Analytik (5 videí)</span></p>
+                                <div class="q-progress-bg">
+                                    <div id="quest-hard-sum-bar" class="q-progress-bar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            <span class="qi-status" id="quest-hard-sum-text">0 / 5</span>
+                        </div>
+                    </div>
+
+                    <div class="tasks-column">
+                        <h3 class="column-title" data-t="tasks_custom_tasks">My Tasks</h3>
+                        <div class="add-task-simple">
+                            <input type="text" id="new-task-input" placeholder="Add another task..." data-t-placeholder="tasks_add_placeholder">
+                            <button id="add-task-btn">+</button>
+                        </div>
+                        <ul id="task-list-main" class="clean-list"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Samurai AI Section -->
+            <section id="section-aichat" class="platform-section hidden">
+                <div class="dash-card tutor-layout" style="display:flex; flex-direction:column; min-height:80vh; padding: 3rem;">
+                    <header class="section-header" style="margin-bottom: 2rem;">
+                        <h1 data-t="nav_tutor">Samurai AI <img src="assets/summarai/Gemini_Generated_Image_25rdar25rdar25rd-removebg-preview.png" 
+                            style="height:70px; vertical-align:middle; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.1));"></h1>
+                        <p data-t="tutor_subtitle">Ask your mentor anything about your studies.</p>
+                    </header>
+
+                    <div class="chat-messages" id="tutor-chat-log">
+                        <div class="message ai">
+                            <img src="assets/summarai/Gemini_Generated_Image_25rdar25rdar25rd-removebg-preview.png" class="message-avatar">
+                            <div style="flex:1;" data-t="tutor_greeting">
+                                Hi! 👋 I'm your <strong>Samurai AI mentor</strong>. I'm ready to help you with any subject or video analysis. 📖<br><br>What would you like to ask first?
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input premium" style="display: flex; gap: 1rem; align-items: center; background: #fff; padding: 1rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+                        <div class="mic-container" style="margin-right: 0.5rem;">
+                            <button class="platform-btn premium-orange-btn mic-btn-premium" onclick="window.startVoiceInput('tutor-input')" id="mic-btn-tutor" style="padding: 0.8rem 1.2rem; border-radius: 12px; min-width: 50px;">
+                                <i class="fa-solid fa-microphone" style="font-size: 18px; color: white;"></i>
+                            </button>
+                        </div>
+                        <input type="text" id="tutor-input" style="flex:1; border:none; padding: 1rem; font-size: 1.1rem; outline:none;"
+                            data-t-placeholder="tutor_placeholder"
+                            placeholder="Write a message..." onkeypress="if(event.key==='Enter') window.handleTutorSend()">
+                        <button id="tutor-send" class="platform-btn premium-orange-btn" style="padding: 1rem 2rem; border-radius: 12px;" onclick="window.handleTutorSend()" data-t="send_btn">Send</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-summarize" class="platform-section hidden">
+                <header class="section-header">
+                    <h1 data-t="nav_video" style="font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 0.5rem;">ANALYZER</h1>
+                    <p data-t="video_analyzer_desc">Analyze YouTube videos, uploaded files, or pasted text with AI.</p>
+                </header>
+
+                <div class="dash-card analyzer-card" style="width: 100%; max-width: 1400px; padding: 4rem; border-radius: 40px; border: none; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,0.03);">
+                    
+                    <!-- Analyzer Sub-header with Language Selection -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem;">
+                        <div class="main-analyzer-tabs" style="margin-bottom: 0;">
+                            <button class="main-tab-btn active" onclick="window.switchAnalyzerTab('tab-youtube', this)">
+                                📺 YouTube
+                            </button>
+                            <button class="main-tab-btn" onclick="window.switchAnalyzerTab('tab-file', this)">
+                                📁 FILE
+                            </button>
+                            <button class="main-tab-btn" onclick="window.switchAnalyzerTab('tab-text', this)">
+                                📝 TEXT
+                            </button>
+                        </div>
+
+                        <div class="language-selector-wrap" style="position: relative; min-width: 180px;">
+                            <div style="font-size: 0.75rem; font-weight: 800; color: #aaa; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; padding-left: 10px;">Analysis Language</div>
+                            <select id="analysis-language" style="width: 100%; height: 55px; padding: 0 4rem 0 1.5rem; border-radius: 20px; border: 2px solid #f0f0f0; background: #fafafa; font-size: 1.1rem; outline: none; cursor: pointer; appearance: none; -webkit-appearance: none; font-weight: 700; color: #333; transition: all 0.3s ease;">
+                                <option value="Arabic">🇸🇦 Arabic</option>
+                                <option value="Bengali">🇧🇩 Bengali</option>
+                                <option value="Chinese">🇨🇳 Chinese</option>
+                                <option value="Czech">🇨🇿 Czech</option>
+                                <option value="Danish">🇩🇰 Danish</option>
+                                <option value="Dutch">🇳🇱 Dutch</option>
+                                <option value="English" selected>🇺🇸 English</option>
+                                <option value="Finnish">🇫🇮 Finnish</option>
+                                <option value="French">🇫🇷 French</option>
+                                <option value="German">🇩🇪 German</option>
+                                <option value="Greek">🇬🇷 Greek</option>
+                                <option value="Hebrew">🇮🇱 Hebrew</option>
+                                <option value="Hindi">🇮🇳 Hindi</option>
+                                <option value="Hungarian">🇭🇺 Hungarian</option>
+                                <option value="Indonesian">🇮🇩 Indonesian</option>
+                                <option value="Italian">🇮🇹 Italian</option>
+                                <option value="Japanese">🇯🇵 Japanese</option>
+                                <option value="Korean">🇰🇷 Korean</option>
+                                <option value="Malay">🇲🇾 Malay</option>
+                                <option value="Norwegian">🇳🇴 Norwegian</option>
+                                <option value="Polish">🇵🇱 Polish</option>
+                                <option value="Portuguese">🇵🇹 Portuguese</option>
+                                <option value="Punjabi">🇮🇳 Punjabi</option>
+                                <option value="Romanian">🇷🇴 Romanian</option>
+                                <option value="Russian">🇷🇺 Russian</option>
+                                <option value="Slovak">🇸🇰 Slovak</option>
+                                <option value="Spanish">🇪🇸 Spanish</option>
+                                <option value="Swedish">🇸🇪 Swedish</option>
+                                <option value="Thai">🇹🇭 Thai</option>
+                                <option value="Turkish">🇹🇷 Turkish</option>
+                                <option value="Ukrainian">🇺🇦 Ukrainian</option>
+                                <option value="Vietnamese">🇻🇳 Vietnamese</option>
+                            </select>
+                            <div style="position: absolute; right: 1.5rem; top: calc(50% + 10px); transform: translateY(-50%); pointer-events: none; color: #ff9800; font-size: 0.9rem;">▼</div>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content 1: YouTube -->
+                    <div id="tab-youtube" class="analyzer-tab-pane active">
+                        <div class="summarizer-input-group" style="display: flex; gap: 1rem;">
+                            <input type="text" id="yt-url" style="flex:1; padding: 2.2rem; border-radius: 24px; border: 2px solid #f0f0f0; background: #fafafa; font-size: 1.25rem; outline: none; transition: all 0.3s ease;" 
+                                data-t-placeholder="yt_url_placeholder"
+                                placeholder="Paste YouTube link here...">
+                            <button id="analyze-btn-url" class="platform-btn premium-orange-btn analyze-trigger-btn" style="padding: 0 5rem; border-radius: 24px; font-size: 1.4rem; font-weight: 800;" data-t="analyze" 
+                                onclick="window.handleAnalysis(document.getElementById('yt-url').value)">Analyze</button>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content 2: File Upload -->
+                    <div id="tab-file" class="analyzer-tab-pane">
+                        <div id="video-drop-zone" class="video-drop-zone" onclick="document.getElementById('video-upload-input').click()">
+                            <div class="drop-zone-content">
+                                <div class="drop-icon">📁</div>
+                                <div class="drop-zone-text">
+                                    <h4 data-t="drop_video_title">Upload video or audio</h4>
+                                    <p data-t="drop_video_desc">Drag and drop file here or click to select</p>
+                                </div>
+                                <span class="file-limit-tag">MP4, MOV, MP3, WAV (max 20MB)</span>
+                            </div>
+                            <div id="file-reader-progress"></div>
+                            <input type="file" id="video-upload-input" hidden accept="video/*,audio/*" onchange="window.handleFileUpload(this.files[0])">
+                        </div>
+                    </div>
+
+                    <!-- Tab Content 3: Raw Text -->
+                    <div id="tab-text" class="analyzer-tab-pane">
+                        <div class="text-analysis-container" style="position: relative;">
+                            <textarea id="raw-text-input" class="premium-textarea" data-t-placeholder="text_analysis_placeholder" placeholder="Paste text for analysis (article, notes, transcript...)" style="width: 100%; min-height: 250px; padding: 2rem; border-radius: 24px; border: 2px solid #f0f0f0; background: #fafafa; font-size: 1.15rem; outline: none; resize: vertical; margin-bottom: 2rem;"></textarea>
+                            <button class="platform-btn premium-orange-btn mic-btn-premium" id="mic-btn-analyzer" onclick="window.startVoiceInput('raw-text-input', 'mic-btn-analyzer')" 
+                                style="position: absolute; bottom: 3rem; right: 2rem; padding: 0.8rem 1.2rem; border-radius: 12px; min-width: 50px;">
+                                <i class="fa-solid fa-microphone" style="color: white; font-size: 18px;"></i>
+                            </button>
+                        </div>
+                        <div style="text-align: right;">
+                            <button id="analyze-btn-text" class="platform-btn premium-orange-btn analyze-trigger-btn" style="padding: 1.5rem 6rem; border-radius: 24px; font-size: 1.3rem; font-weight: 800;" data-t="analyze_text"
+                                onclick="window.handleTextAnalysis(document.getElementById('raw-text-input').value)">Analyze Text</button>
+                        </div>
+                    </div>
+
+
+                    <div id="summary-result" class="analysis-results hidden" style="margin-top: 3rem;">
+                        <!-- Rich Analysis Content will be injected here by _renderAnalysisResult -->
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Shop Section -->
+            <section id="section-shop" class="platform-section hidden">
+                <header class="section-header">
+                    <h1 data-t="nav_shop">Shop <img src="assets/images/gallery/emoji_star.png" class="mini-icon"></h1>
+                    <p data-t="shop_header_desc">Use your XP to spin the wheel of fortune or buy more credits.</p>
+                </header>
+
+                <div class="dash-card shop-card" style="text-align: center; padding: 4rem; background: #fff; border-radius: 40px; margin-bottom: 3rem; border: none; box-shadow: 0 20px 60px rgba(0,0,0,0.02);">
+                    <h2 data-t="wheel_title" style="font-size: 2.5rem; margin-bottom: 3rem; font-weight: 900;">Wheel of Fortune</h2>
+                    
+                    <div class="wheel-container" style="width: 500px; height: 500px; margin: 0 auto; position: relative;">
+                        <div class="wheel-pointer"></div>
+                        <div class="wheel" id="wheel-of-fortune"></div>
+                    </div>
+
+                    <p style="margin-top: 2rem; color: #666; font-weight: 700; font-size: 1.2rem;" id="free-spin-text" data-t="wheel_spins_text">You have 0 free spins!</p>
+                    <button id="spin-wheel-btn" class="global-orange-btn premium-save-btn" style="margin-top: 2rem; font-size: 1.5rem; padding: 1.5rem 4rem; border-radius: 30px;" onclick="if(window.spinWheel) window.spinWheel()" data-t="wheel_spin_btn">
+                        Spin (10 XP)
+                    </button>
+                </div>
+
+                <div class="shop-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+                    <!-- XP Booster -->
+                    <div class="dash-card" style="text-align: center; padding: 2.5rem; border-radius: 32px;">
+                        <div style="background: #fff3e0; width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center;">
+                            <img src="assets/images/gallery/emoji_xp_v2.png" style="width: 50px;">
+                        </div>
+                        <h3 style="font-size: 1.4rem; margin-bottom: 0.5rem;" data-t="xp_orb_name">XP Orb</h3>
+                        <p style="color: #666; margin-bottom: 1.5rem; font-size: 0.9rem;" data-t="xp_orb_desc">Instant gain of 100 XP points.</p>
+                        <div style="font-size: 1.8rem; font-weight: 900; color: #ff9800; margin-bottom: 1.5rem;">500 <img src="assets/images/gallery/icon_credits.png" style="width:30px; vertical-align:middle;"></div>
+                        <button class="global-action-btn" style="width: 100%; border-radius: 12px; padding: 1rem;" onclick="window.buyXP()" data-t="buy_btn">Buy</button>
+                    </div>
+
+                    <!-- Credits Basic -->
+                    <div class="dash-card" style="text-align: center; padding: 2.5rem; border-radius: 32px; border: 1px solid #e3f2fd;">
+                        <div style="background: #e3f2fd; width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center;">
+                            <img src="assets/images/gallery/icon_credits.png" style="width:50px;">
+                        </div>
+                        <h3 style="font-size: 1.4rem; margin-bottom: 0.5rem;" data-t="credits_basic_name">Starter Pack</h3>
+                        <p style="color: #666; margin-bottom: 1.5rem; font-size: 0.9rem;" data-t="credits_basic_desc">1,000 credits for analysis.</p>
+                        <div style="font-size: 1.8rem; font-weight: 900; color: #2196f3; margin-bottom: 1.5rem;">0.99€</div>
+                        <button class="global-action-btn" style="width: 100%; background: #2196f3; border-radius: 12px; padding: 1rem;" onclick="window.buyCredits(1000, '0.99€', this)" data-t="purchase_btn">Purchase</button>
+                    </div>
+
+                    <!-- Credits Pro -->
+                    <div class="dash-card" style="text-align: center; padding: 2.5rem; border-radius: 32px; border: 2px solid #bbdefb; background: linear-gradient(to bottom, #fff, #f0f7ff);">
+                        <div style="background: #bbdefb; width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; position: relative;">
+                            <img src="assets/images/gallery/icon_credits.png" style="width:50px;">
+                            <div style="position: absolute; top: -5px; right: -5px; background: #f44336; color: white; font-size: 0.7rem; padding: 4px 8px; border-radius: 10px; font-weight: 900;">BEST</div>
+                        </div>
+                        <h3 style="font-size: 1.4rem; margin-bottom: 0.5rem;" data-t="credits_pro_name">Pro Pack</h3>
+                        <p style="color: #666; margin-bottom: 1.5rem; font-size: 0.9rem;" data-t="credits_pro_desc">5,000 credits for analysis.</p>
+                        <div style="font-size: 1.8rem; font-weight: 900; color: #1976d2; margin-bottom: 1.5rem;">3.99€</div>
+                        <button class="global-action-btn" style="width: 100%; background: #1976d2; border-radius: 12px; padding: 1rem;" onclick="window.buyCredits(5000, '3.99€', this)" data-t="purchase_btn">Purchase</button>
+                    </div>
+
+                    <!-- Credits Whale -->
+                    <div class="dash-card" style="text-align: center; padding: 2.5rem; border-radius: 32px; border: 2px solid #ffd54f; background: linear-gradient(135deg, #fff, #fff9e6);">
+                        <div style="background: #fff9e6; width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center;">
+                            <img src="assets/images/gallery/icon_credits.png" style="width:50px;">
+                        </div>
+                        <h3 style="font-size: 1.4rem; margin-bottom: 0.5rem;" data-t="credits_whale_name">Master Pack</h3>
+                        <p style="color: #666; margin-bottom: 1.5rem; font-size: 0.9rem;" data-t="credits_whale_desc">15,000 credits for analysis.</p>
+                        <div style="font-size: 1.8rem; font-weight: 900; color: #ffa000; margin-bottom: 1.5rem;">9.99€</div>
+                        <button class="global-action-btn" style="width: 100%; background: #ffa000; border-radius: 12px; padding: 1rem;" onclick="window.buyCredits(15000, '9.99€', this)" data-t="purchase_btn">Purchase</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- XPROAD Section -->
+            <section id="section-rewards" class="platform-section hidden">
+                <header class="section-header">
+                    <h1 style="font-size: 4rem; font-weight: 900; color: #888;">XPROAD</h1>
+                    <p data-t="xproad_desc">Track your progress and unlock exclusive rewards!</p>
+                </header>
+
+                <div class="trophy-road-container" style="padding: 100px 0;">
+                    <svg id="tr-path-svg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;"></svg>
+                    <div id="trophy-road-list">
+                        <!-- Step 100 -->
+                        <div class="tr-step">
+                            <div class="tr-milestone unlocked tr-pos-c" id="tr-100" onclick="window.claimTrophyReward(100)">
+                                <div class="tr-node-wrap"><div class="tr-circle"></div><div class="tr-node-xp">100 XP</div></div>
+                            </div>
+                        </div>
+                        <!-- Step 150 -->
+                        <div class="tr-step">
+                            <div class="tr-milestone locked tr-pos-r1" id="tr-150" onclick="window.claimTrophyReward(150)">
+                                <div class="tr-node-wrap"><div class="tr-circle"></div><div class="tr-node-xp">150 XP</div></div>
+                            </div>
+                        </div>
+                        <!-- Step 200 with Reading Samurai (Opposite R2) -->
+                        <div class="tr-step">
+                            <div class="tr-milestone locked tr-pos-r2" id="tr-200" onclick="window.claimTrophyReward(200)">
+                                <div class="tr-node-wrap"><div class="tr-circle"></div><div class="tr-node-xp">200 XP</div></div>
+                            </div>
+                            <div class="tr-mascot-wrap tr-mascot-left">
+                                <img src="assets/summarai/Gemini_Generated_Image_2252vk2252vk2252-removebg-preview.png" class="tr-mascot-img">
+                            </div>
+                        </div>
+                        <!-- Step 250 -->
+                        <div class="tr-step">
+                            <div class="tr-milestone locked tr-pos-r1" id="tr-250" onclick="window.claimTrophyReward(250)">
+                                <div class="tr-node-wrap"><div class="tr-circle"></div><div class="tr-node-xp">250 XP</div></div>
+                            </div>
+                        </div>
+                        <!-- Step 300 -->
+                        <div class="tr-step">
+                            <div class="tr-milestone locked tr-pos-c" id="tr-300" onclick="window.claimTrophyReward(300)">
+                                <div class="tr-node-wrap"><div class="tr-circle"></div><div class="tr-node-xp">300 XP</div></div>
+                            </div>
+                        </div>
+                        <!-- Step 350 -->
+                        <div class="tr-step">
+                            <div class="tr-milestone locked tr-pos-l1" id="tr-350" onclick="window.claimTrophyReward(350)">
+                                <div class="tr-node-wrap"><div class="tr-circle"></div><div class="tr-node-xp">350 XP</div></div>
+                            </div>
+                        </div>
+                        <!-- Step 400 with Writing Samurai (Opposite L2) -->
+                        <div class="tr-step">
+                            <div class="tr-milestone locked tr-pos-l2" id="tr-400" onclick="window.claimTrophyReward(400)">
+                                <div class="tr-node-wrap"><div class="tr-circle"></div><div class="tr-node-xp">400 XP</div></div>
+                            </div>
+                            <div class="tr-mascot-wrap tr-mascot-right">
+                                <img src="assets/summarai/Gemini_Generated_Image_r5rq42r5rq42r5rq-removebg-preview.png" class="tr-mascot-img">
+                            </div>
+                        </div>
+                        <!-- Step 450 -->
+                        <div class="tr-step">
+                            <div class="tr-milestone locked tr-pos-l1" id="tr-450" onclick="window.claimTrophyReward(450)">
+                                <div class="tr-node-wrap"><div class="tr-circle"></div><div class="tr-node-xp">450 XP</div></div>
+                            </div>
+                        </div>
+                        <!-- Step 500 -->
+                        <div class="tr-step">
+                            <div class="tr-milestone locked tr-pos-c" id="tr-500" onclick="window.claimTrophyReward(500)">
+                                <div class="tr-node-wrap"><div class="tr-circle"></div><div class="tr-node-xp">500 XP</div></div>
+                            </div>
+                        </div>
+                        <!-- Step 600 -->
+                        <div class="tr-step">
+                            <div class="tr-milestone locked tr-pos-r1" id="tr-600" onclick="window.claimTrophyReward(600)">
+                                <div class="tr-node-wrap"><div class="tr-circle"></div><div class="tr-node-xp">600 XP</div></div>
+                            </div>
+                        </div>
+                        <!-- Step 750 with Globe Samurai (Opposite R2) -->
+                        <div class="tr-step">
+                            <div class="tr-milestone locked tr-pos-r2" id="tr-750" onclick="window.claimTrophyReward(750)">
+                                <div class="tr-node-wrap"><div class="tr-circle"></div><div class="tr-node-xp">750 XP</div></div>
+                            </div>
+                            <div class="tr-mascot-wrap tr-mascot-left">
+                                <img src="assets/summarai/Gemini_Generated_Image_vjr4z4vjr4z4vjr4-removebg-preview.png" class="tr-mascot-img">
+                            </div>
+                        </div>
+                        <!-- Step 1000 -->
+                        <div class="tr-step">
+                            <div class="tr-milestone locked tr-pos-c" id="tr-1000" onclick="window.claimTrophyReward(1000)">
+                                <div class="tr-node-wrap"><div class="tr-circle"></div><div class="tr-node-xp">1000 XP</div></div>
+                            </div>
+                        </div>
+                        <!-- Step 1500 -->
+                        <div class="tr-step">
+                            <div class="tr-milestone locked tr-pos-l1" id="tr-1500" onclick="window.claimTrophyReward(1500)">
+                                <div class="tr-node-wrap"><div class="tr-circle"></div><div class="tr-node-xp">1500 XP</div></div>
+                            </div>
+                        </div>
+                        <!-- Step 2000 with Reading Samurai (Opposite L2) -->
+                        <div class="tr-step">
+                            <div class="tr-milestone locked tr-pos-l2" id="tr-2000" onclick="window.claimTrophyReward(2000)">
+                                <div class="tr-node-wrap"><div class="tr-circle"></div><div class="tr-node-xp">2000 XP</div></div>
+                            </div>
+                            <div class="tr-mascot-wrap tr-mascot-right">
+                                <img src="assets/summarai/Gemini_Generated_Image_2252vk2252vk2252-removebg-preview.png" class="tr-mascot-img">
+                            </div>
+                        </div>
+                        <!-- Step 3000 -->
+                        <div class="tr-step">
+                            <div class="tr-milestone locked tr-pos-c" id="tr-3000" onclick="window.claimTrophyReward(3000)">
+                                <div class="tr-node-wrap"><div class="tr-circle"></div><div class="tr-node-xp">3000 XP</div></div>
+                            </div>
+                        </div>
+                        <!-- Step 5000 with Writing Samurai (Opposite R2) -->
+                        <div class="tr-step">
+                            <div class="tr-milestone locked tr-pos-r2" id="tr-5000" onclick="window.claimTrophyReward(5000)">
+                                <div class="tr-node-wrap"><div class="tr-circle"></div><div class="tr-node-xp">5000 XP</div></div>
+                            </div>
+                            <div class="tr-mascot-wrap tr-mascot-left">
+                                <img src="assets/summarai/Gemini_Generated_Image_r5rq42r5rq42r5rq-removebg-preview.png" class="tr-mascot-img">
+                            </div>
+                        </div>
+                        <!-- Step 7500 -->
+                        <div class="tr-step">
+                            <div class="tr-milestone locked tr-pos-c" id="tr-7500" onclick="window.claimTrophyReward(7500)">
+                                <div class="tr-node-wrap"><div class="tr-circle"></div><div class="tr-node-xp">7500 XP</div></div>
+                            </div>
+                        </div>
+                        <!-- Step 10000 with Globe Samurai (Opposite L2) -->
+                        <div class="tr-step">
+                            <div class="tr-milestone locked tr-pos-l2" id="tr-10000" onclick="window.claimTrophyReward(10000)">
+                                <div class="tr-node-wrap"><div class="tr-circle"></div><div class="tr-node-xp">10000 XP</div></div>
+                            </div>
+                            <div class="tr-mascot-wrap tr-mascot-right">
+                                <img src="assets/summarai/Gemini_Generated_Image_vjr4z4vjr4z4vjr4-removebg-preview.png" class="tr-mascot-img">
+                            </div>
+                        </div>
+                        <!-- Step 15000 with Reading Samurai (Opposite R2) -->
+                        <div class="tr-step">
+                            <div class="tr-milestone locked tr-pos-r2" id="tr-15000" onclick="window.claimTrophyReward(15000)">
+                                <div class="tr-node-wrap"><div class="tr-circle"></div><div class="tr-node-xp">15000 XP</div></div>
+                            </div>
+                            <div class="tr-mascot-wrap tr-mascot-left">
+                                <img src="assets/summarai/Gemini_Generated_Image_2252vk2252vk2252-removebg-preview.png" class="tr-mascot-img">
+                            </div>
+                        </div>
+                        <!-- Step 20000 -->
+                        <div class="tr-step">
+                            <div class="tr-milestone locked tr-pos-c" id="tr-20000" onclick="window.claimTrophyReward(20000)">
+                                <div class="tr-node-wrap"><div class="tr-circle"></div><div class="tr-node-xp">20000 XP</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="section-profile" class="platform-section hidden">
+                <div class="profile-duo-layout">
+                    <div class="profile-duo-left">
+                        <div class="profile-duo-avatar-wrap">
+                            <img id="profile-avatar-large" src="assets/images/gallery/emoji_profile_v2.png" class="profile-avatar-img">
+                            <div class="profile-avatar-badge">Pro</div>
+                        </div>
+                        <h2 id="display-name-header" class="profile-duo-name">Scholar</h2>
+                        <div class="profile-duo-stats-grid">
+                            <div class="profile-duo-stat-card"><img src="assets/images/gallery/emoji_fire_v2.png" class="profile-duo-stat-icon"><span id="profile-streak-val">0</span> Days</div>
+                            <div class="profile-duo-stat-card"><img src="assets/images/gallery/emoji_xp_v2.png" class="profile-duo-stat-icon"><span id="profile-xp-val">0</span> XP</div>
+                        </div>
+                    </div>
+                    <div class="profile-duo-right">
+                        <div class="profile-duo-card">
+                            <h3 data-t="profile_personal_info">Personal Information</h3>
+                            <div class="profile-duo-form-group">
+                                <label data-t="profile_display_name">Name</label>
+                                <input type="text" class="profile-duo-input" id="profile-name-input" placeholder="Your name...">
+                            </div>
+                            <button class="profile-duo-btn" id="profile-save-btn">Save Profile</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="section-settings" class="platform-section hidden">
+                <header class="section-header">
+                    <h1 data-t="settings_title">Settings <img src="assets/images/gallery/emoji_settings_v2.png" class="mini-icon"></h1>
+                    <p data-t="settings_subtitle">Manage your account and preferences.</p>
+                </header>
+
+                <div class="dash-card" style="padding: 4rem; border-radius: 40px; background: #fff; box-shadow: 0 10px 40px rgba(0,0,0,0.02); width: 100%; max-width: none;">
+
+                    <div class="profile-duo-form-group" style="margin-bottom: 2rem;">
+                        <label style="font-weight: 800; margin-bottom: 0.5rem; display: block; color: #222;" data-t="settings_name">Your Name (for AI)</label>
+                        <input type="text" id="settings-username" style="width: 100%; padding: 1.2rem; border-radius: 16px; border: 2px solid #f0f0f0; background: #fafafa; font-size: 1.1rem; outline:none;" data-t-placeholder="settings_name_placeholder" placeholder="How should AI address you?">
+                    </div>
+
+                    <div class="profile-duo-form-group" style="margin-bottom: 3rem;">
+                        <label style="font-weight: 800; margin-bottom: 0.5rem; display: block; color: #222;" data-t="personalization_label">Chat Personalization</label>
+                        <textarea id="settings-personalization" style="width: 100%; padding: 1.2rem; border-radius: 16px; border: 2px solid #f0f0f0; background: #fafafa; font-size: 1.1rem; outline:none; min-height: 100px; resize: none;" data-t-placeholder="tutor_placeholder" placeholder="E.g.: I study medicine, explain everything using examples from anatomy..."></textarea>
+                    </div>
+
+                    <button class="global-orange-btn premium-save-btn" style="width: 100%; padding: 1.5rem; border-radius: 20px; font-size: 1.3rem;" onclick="if(window.saveSettings) window.saveSettings()" data-t="settings_save_all">SAVE SETTINGS</button>
+
+                    <div style="margin-top: 3rem; text-align: center; border-top: 1px solid #eee; padding-top: 2rem;">
+                        <button onclick="window.logout()" style="color: #ff5252; font-weight: 800; background: none; border: none; cursor: pointer; font-size: 1.1rem;" data-t="logout_btn">Logout</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notes Section -->
+            <section id="section-notes" class="platform-section hidden">
+                <header class="section-header">
+                    <h1 data-t="notes_title" style="font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem;">MY NOTES</h1>
+                    <p data-t="notes_subtitle">Archive of your key points from studied videos.</p>
+                </header>
+
+                <div class="dash-card" style="width: 100%; padding: 3rem; border-radius: 32px; background: #fff; box-shadow: 0 10px 40px rgba(0,0,0,0.02); margin-bottom: 3rem;">
+                    <div class="summarizer-input-group" style="display: flex; gap: 1rem;">
+                        <input type="text" id="notes-search" style="flex:1; padding: 1.5rem; border-radius: 16px; border: 2px solid #f0f0f0; outline: none;" 
+                            data-t-placeholder="notes_search_placeholder"
+                            placeholder="Search in notes..." oninput="window.searchNotes()">
+                        <button class="platform-btn premium-orange-btn" style="padding: 0 2rem; border-radius: 16px;" onclick="window.renderNotes()">🔄</button>
+                    </div>
+                </div>
+
+                <div id="notes-grid" class="notes-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2rem;">
+                    <!-- Notes will be rendered here by JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+    <script>
+        // Inline navigation fallback
+        window.switchSection = window.switchSection || function(sectionId) {
+            console.log("INLINE SWITCH:", sectionId);
+            const sections = document.querySelectorAll('.platform-section');
+            sections.forEach(s => s.classList.add('hidden'));
+            const target = document.getElementById('section-' + sectionId);
+            if (target) {
+                target.classList.remove('hidden');
+                target.style.display = 'block'; // Fallback
+            }
+            
+            const links = document.querySelectorAll('.sidebar-links li');
+            links.forEach(l => l.classList.remove('active'));
+            const active = document.querySelector(`li[data-section="${sectionId}"]`);
+            if (active) active.classList.add('active');
+        };
+
+
+        document.addEventListener('click', function(e) {
+            const navItem = e.target.closest('[data-section]');
+            if (navItem) {
+                window.switchSection(navItem.dataset.section);
+            }
+            
+            // Sidebar Toggle Catch-all (Capture phase to bypass propagation blocks)
+            const toggleBtn = e.target.closest('#sidebar-toggle-btn');
+            if (toggleBtn) {
+                console.log("Toggle clicked via delegator!");
+                const sb = document.getElementById('platform-sidebar');
+                const container = document.querySelector('.platform-container');
+                if (sb) sb.classList.toggle('collapsed');
+                if (container) container.classList.toggle('sidebar-collapsed');
+                if (e.stopPropagation) e.stopPropagation();
+            }
+        }, true);
+
+        window.switchAnalyzerTab = function(tabId, btn) {
+            const panes = document.querySelectorAll('.analyzer-tab-pane');
+            panes.forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(tabId);
+            if (target) target.classList.add('active');
+
+            const btns = document.querySelectorAll('.main-tab-btn');
+            btns.forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+        };
+    </script>
+    <script src="rich_analysis.js?v=20260427_EN_FORCE"></script>
+    <script src="summarai.js?v=20260427_EN_FORCE"></script>
+
+    <!-- Fullscreen Gamification Modals (Moved Outside Layout) -->
+    <!-- 1. Streak Modal -->
+    <div id="fullscreen-streak-modal" class="fullscreen-modal hidden">
+        <div class="fullscreen-modal-content">
+            <div class="streak-icon-huge" style="font-size: 8rem; margin-bottom: 2rem;"><img src="assets/images/gallery/emoji_fire_v2.png" width="100"></div>
+            <h2 style="font-size: 2.8rem; color: #222; font-weight: 900; margin-bottom: 2rem;">You got a Flame!</h2>
+            
+            <div class="streak-animation-box" style="background: #fff; box-shadow: 0 20px 40px rgba(255,152,0,0.15); border: 2px solid rgba(255,152,0,0.3);">
+                <div id="streak-old-num" class="streak-num old">1</div>
+                <div id="streak-new-num" class="streak-num new">2</div>
+            </div>
+            
+            <p style="color: #666; font-weight: 600; font-size: 1.4rem; margin-top: 1.5rem;" data-t="streak_label">Your current survival streak.</p>
+
+            <div class="weekly-calendar-container" style="background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #eee;">
+                <h3 style="color: #444; font-size: 1.1rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 2px;" data-t="this_week_label">This week</h3>
+                <div class="calendar-days" id="streak-calendar-days">
+                    <!-- JS fills this -->
+                </div>
+            </div>
+
+            <div style="margin-top: 4rem; display: flex; gap: 1rem; justify-content: center;">
+                <button class="platform-btn premium-save-btn" style="padding: 1.2rem 4rem; font-size: 1.4rem; box-shadow: 0 15px 30px rgba(255,152,0,0.3); border-radius: 50px;" onclick="document.getElementById('fullscreen-streak-modal').classList.add('hidden')" data-t="btn_continue">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. XP Modal -->
+    <div id="fullscreen-xp-modal" class="fullscreen-modal hidden">
+        <div class="fullscreen-modal-content">
+            <div class="xp-icon-huge"><img src="assets/images/gallery/emoji_xp_v2.png" style="width: 160px; filter: drop-shadow(0 20px 40px rgba(255,152,0,0.4));"></div>
+            <h2 id="xp-modal-title" style="font-size: 3.5rem; color: #222; font-weight: 900; margin-bottom: 1rem;" data-t="reward_modal_title">Fantastic Work!</h2>
+            
+            <div style="font-size: 6rem; font-weight: 900; color: #ff9800; text-shadow: 0 4px 50px rgba(255,152,0,0.3); margin-bottom: 1rem;">
+                +<span id="xp-modal-amount">50</span> XP
+            </div>
+            
+            <p id="xp-modal-desc" style="color: #666; font-size: 1.8rem; font-weight: 600; margin-bottom: 4rem;">For video analysis.</p>
+
+            <button class="platform-btn premium-save-btn" style="padding: 1.2rem 5rem; font-size: 1.4rem; box-shadow: 0 15px 30px rgba(255,152,0,0.3); border-radius: 50px;" onclick="document.getElementById('fullscreen-xp-modal').classList.add('hidden')" data-t="btn_close">Close</button>
+        </div>
+    </div>
+
+    <!-- 3. Wheel Reward Modal (PREMIUM REVEAL) -->
+    <div id="fullscreen-wheel-modal" class="fullscreen-modal hidden">
+        <div class="wheel-reward-card">
+            <div class="wheel-shine"></div>
+            <div id="wheel-modal-icon" class="wheel-reward-icon">🎰</div>
+            <img id="wheel-modal-prize-img" src="" style="width: 180px; display: none; margin: 0 auto 2rem; filter: drop-shadow(0 20px 50px rgba(0,0,0,0.1));">
+            
+            <h2 id="wheel-modal-title" class="wheel-reward-title" data-t="wheel_win_title">CONGRATULATIONS!</h2>
+            <p id="wheel-modal-desc" class="wheel-reward-desc" data-t="wheel_win_desc">Your win from the Wheel of Fortune.</p>
+            
+            <div id="wheel-modal-prize" class="wheel-reward-amount">+50 XP</div>
+
+            <button class="platform-btn premium-save-btn wheel-collect-btn" onclick="document.getElementById('fullscreen-wheel-modal').classList.add('hidden')" data-t="btn_collect_reward">COLLECT REWARD</button>
+        </div>
+        <!-- Success Confetti Container -->
+        <div id="wheel-confetti"></div>
+    </div>
+
+    <!-- 4. XP ROAD Milestone Reward Modal -->
+    <div id="fullscreen-roadmap-modal" class="fullscreen-modal hidden">
+        <div class="wheel-reward-card roadmap-reveal">
+            <div class="wheel-shine"></div>
+            <div id="roadmap-modal-icon" class="wheel-reward-icon"><img src="assets/images/gallery/icon_credits.png" style="width:120px;"></div>
+            
+            <h2 class="wheel-reward-title">MILESTONE REACHED!</h2>
+            <p class="wheel-reward-desc">Your reward for progress on the XP ROAD.</p>
+            
+            <div id="roadmap-modal-prize" class="wheel-reward-amount">+100 <img src="assets/images/gallery/icon_credits.png" style="width:30px; vertical-align:middle;"></div>
+
+            <button class="platform-btn premium-save-btn wheel-collect-btn" onclick="document.getElementById('fullscreen-roadmap-modal').classList.add('hidden')">CLAIM!</button>
+        </div>
+    </div>
+</body>
+
+</html>
